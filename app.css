@@ -1,0 +1,423 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fa;
+    color: #172033;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+.app {
+    min-height: 100vh;
+}
+
+.sidebar {
+    position: fixed;
+    width: 245px;
+    height: 100vh;
+    background: #14213d;
+    color: white;
+    padding: 25px 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 45px;
+}
+
+.brand-icon {
+    background: #20b486;
+    padding: 10px 14px;
+    border-radius: 9px;
+}
+
+.nav-label {
+    font-size: 11px;
+    color: #9baac2;
+    margin-bottom: 15px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.nav-btn {
+    background: transparent;
+    color: #d6deea;
+    border: 0;
+    padding: 14px;
+    text-align: left;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background: #263c61;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #aab6c9;
+    font-size: 11px;
+}
+
+.main {
+    margin-left: 245px;
+    padding: 30px;
+    max-width: 1700px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.topbar h1 {
+    font-size: 27px;
+}
+
+.topbar p {
+    color: #7a8495;
+    margin-top: 7px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    background: #d9f4eb;
+    color: #087f5b;
+    padding: 12px;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.welcome p {
+    color: #7a8495;
+    margin-top: 8px;
+}
+
+#todayDate {
+    color: #7a8495;
+    font-size: 13px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.stat-card,
+.panel {
+    background: white;
+    padding: 23px;
+    border-radius: 12px;
+    border: 1px solid #e9edf3;
+    box-shadow: 0 3px 12px #14213d08;
+}
+
+.stat-card span {
+    color: #7a8495;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    font-size: 22px;
+    margin: 16px 0 8px;
+    color: #087f5b;
+    overflow-wrap: anywhere;
+}
+
+.stat-card small {
+    color: #9ba4b1;
+}
+
+.secondary-grid .stat-card h2 {
+    color: #14213d;
+}
+
+.panel {
+    margin-top: 22px;
+}
+
+.panel h2,
+.panel h3 {
+    margin-bottom: 20px;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+input, select {
+    padding: 13px;
+    border: 1px solid #dce2eb;
+    border-radius: 7px;
+    outline: none;
+    background: white;
+    min-width: 150px;
+}
+
+input:focus, select:focus {
+    border-color: #20b486;
+}
+
+button {
+    cursor: pointer;
+}
+
+.form-grid button {
+    background: #087f5b;
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 7px;
+}
+
+.form-grid button:hover {
+    background: #066b4d;
+}
+
+.form-grid .secondary {
+    background: #64748b;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    text-align: left;
+    padding: 15px 12px;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 13px;
+}
+
+th {
+    color: #788397;
+    background: #f8fafc;
+}
+
+.action-btn {
+    border: none;
+    padding: 8px 10px;
+    border-radius: 5px;
+    margin: 2px;
+}
+
+.edit-btn {
+    background: #e1f0ff;
+    color: #1768aa;
+}
+
+.delete-btn {
+    background: #ffe5e5;
+    color: #c62828;
+}
+
+.record {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.record small {
+    display: block;
+    color: #8993a3;
+    margin-top: 5px;
+}
+
+.report-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 18px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.final-row {
+    font-size: 18px;
+    color: #087f5b;
+    border: none;
+}
+
+.empty {
+    color: #8993a3;
+    padding: 15px 0;
+}
+
+.low-stock {
+    color: #c62828;
+}
+
+@media (max-width: 1100px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 750px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 17px;
+    }
+
+    .brand {
+        margin-bottom: 20px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .nav-btn {
+        padding: 10px;
+    }
+
+    .nav-label,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .panel-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .form-grid {
+        flex-direction: column;
+    }
+
+    .form-grid input,
+    .form-grid select,
+    .form-grid button {
+        width: 100%;
+    }
+
+    .user-info span {
+        display: none;
+    }
+}
+.auth-checking .app {
+  visibility: hidden;
+}
+
+#logoutButton {
+  background: #ffe5e5;
+  color: #c62828;
+  border: none;
+  padding: 11px 16px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+
+#logoutButton {
+    background: #ffe5e5;
+    color: #c62828;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+#logoutButton:hover {
+    background: #ffcaca;
+}
+
+.auth-checking .app {
+    visibility: hidden;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}

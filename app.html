@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BizManager | Business Management</title>
+    <link rel="stylesheet" href="app.css">
+</head>
+
+<body class="auth-checking">
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">B</div>
+            <span>BizManager</span>
+        </div>
+
+        <p class="nav-label">WORKSPACE</p>
+
+        <nav>
+            <button class="nav-btn active" data-page="dashboard">
+                ▦ Dashboard
+            </button>
+
+            <button class="nav-btn" data-page="products">
+                ▣ Products
+            </button>
+
+            <button class="nav-btn" data-page="sales">
+                ↗ Sales
+            </button>
+
+            <button class="nav-btn" data-page="expenses">
+                ↙ Expenses
+            </button>
+
+            <button class="nav-btn" data-page="reports">
+                ▤ Reports
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span>BUSINESS MANAGEMENT</span>
+            <small>Version 2.1</small>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p>Welcome to your business workspace.</p>
+            </div>
+
+            <div class="user-info">
+
+                <div class="avatar">BM</div>
+
+                <span>My Business</span>
+
+                <button type="button" id="logoutButton">
+                    Log Out
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page">
+
+            <div class="welcome">
+
+                <div>
+                    <h2>Business Overview</h2>
+                    <p>Monitor your business performance.</p>
+                </div>
+
+                <span id="todayDate"></span>
+
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span>Total Revenue</span>
+                    <h2 id="totalSales">KSh 0</h2>
+                    <small>Recorded sales</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Cost of Goods Sold</span>
+                    <h2 id="totalCost">KSh 0</h2>
+                    <small>Product costs sold</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Expenses</span>
+                    <h2 id="totalExpenses">KSh 0</h2>
+                    <small>Business spending</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Estimated Profit</span>
+                    <h2 id="totalProfit">KSh 0</h2>
+                    <small>After recorded expenses</small>
+                </div>
+
+            </div>
+
+            <div class="stats-grid secondary-grid">
+
+                <div class="stat-card">
+                    <span>Total Products</span>
+                    <h2 id="totalProducts">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Stock Value</span>
+                    <h2 id="stockValue">KSh 0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Units in Stock</span>
+                    <h2 id="stockUnits">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Sales Transactions</span>
+                    <h2 id="salesCount">0</h2>
+                </div>
+
+            </div>
+
+            <div class="panel">
+                <h3>Recent Sales</h3>
+                <div id="recentSales"></div>
+            </div>
+
+            <div class="panel">
+                <h3>Low Stock Alerts</h3>
+                <div id="lowStock"></div>
+            </div>
+
+        </section>
+
+        <!-- PRODUCTS -->
+        <section id="products" class="page hidden">
+
+            <div class="panel">
+
+                <h2 id="productFormTitle">Add New Product</h2>
+
+                <form id="productForm" class="form-grid">
+
+                    <input
+                        id="productName"
+                        placeholder="Product name"
+                        required
+                    >
+
+                    <select id="productCategory" required>
+                        <option value="">Select category</option>
+                        <option>Food</option>
+                        <option>Drinks</option>
+                        <option>Electronics</option>
+                        <option>Clothing</option>
+                        <option>Beauty</option>
+                        <option>Hardware</option>
+                        <option>Services</option>
+                        <option>Other</option>
+                    </select>
+
+                    <input
+                        id="productCost"
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        placeholder="Buying price"
+                        required
+                    >
+
+                    <input
+                        id="productPrice"
+                        type="number"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="Selling price"
+                        required
+                    >
+
+                    <input
+                        id="productStock"
+                        type="number"
+                        min="0"
+                        step="1"
+                        placeholder="Stock quantity"
+                        required
+                    >
+
+                    <button type="submit" id="productSubmit">
+                        Add Product
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancelEdit"
+                        class="secondary hidden"
+                    >
+                        Cancel Editing
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <h2>Product Inventory</h2>
+
+                    <input
+                        id="productSearch"
+                        placeholder="Search products..."
+                    >
+                </div>
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Buying Price</th>
+                                <th>Selling Price</th>
+                                <th>Stock</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="productList"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SALES -->
+        <section id="sales" class="page hidden">
+
+            <div class="panel">
+
+                <h2>Record New Sale</h2>
+
+                <form id="salesForm" class="form-grid">
+
+                    <select id="saleProduct" required>
+                        <option value="">Select product</option>
+                    </select>
+
+                    <input
+                        id="saleQuantity"
+                        type="number"
+                        min="1"
+                        step="1"
+                        placeholder="Quantity sold"
+                        required
+                    >
+
+                    <button type="submit">
+                        Complete Sale
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="panel">
+                <h2>Sales History</h2>
+                <div id="salesList"></div>
+            </div>
+
+        </section>
+
+        <!-- EXPENSES -->
+        <section id="expenses" class="page hidden">
+
+            <div class="panel">
+
+                <h2>Record Business Expense</h2>
+
+                <form id="expenseForm" class="form-grid">
+
+                    <input
+                        id="expenseName"
+                        placeholder="Expense description"
+                        required
+                    >
+
+                    <input
+                        id="expenseAmount"
+                        type="number"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="Amount in KSh"
+                        required
+                    >
+
+                    <button type="submit">
+                        Add Expense
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="panel">
+                <h2>Expense History</h2>
+                <div id="expenseList"></div>
+            </div>
+
+        </section>
+
+        <!-- REPORTS -->
+        <section id="reports" class="page hidden">
+
+            <div class="panel">
+
+                <h2>Business Financial Report</h2>
+
+                <div class="report-row">
+                    <span>Total Revenue</span>
+                    <strong id="reportSales">KSh 0</strong>
+                </div>
+
+                <div class="report-row">
+                    <span>Cost of Goods Sold</span>
+                    <strong id="reportCost">KSh 0</strong>
+                </div>
+
+                <div class="report-row">
+                    <span>Gross Profit</span>
+                    <strong id="reportGross">KSh 0</strong>
+                </div>
+
+                <div class="report-row">
+                    <span>Business Expenses</span>
+                    <strong id="reportExpenses">KSh 0</strong>
+                </div>
+
+                <div class="report-row final-row">
+                    <span>Estimated Net Profit</span>
+                    <strong id="reportProfit">KSh 0</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- JAVASCRIPT MODULES -->
+<script type="module" src="app.js"></script>
+<script type="module" src="auth-guard.js"></script>
+
+</body>
+</html>
